@@ -7,12 +7,12 @@
  * Abmelden: /abmelden
  *
  * Beim Livegang diese Datei löschen (und SITE_PASSWORD in Vercel entfernen).
- * Wird aus src/middleware.js gebaut (build.py setzt /assets/css/style.css?v=cf659571 ein).
+ * Wird aus src/middleware.js gebaut (build.py setzt /assets/css/style.css?v=f887f0cd ein).
  */
 
 export const config = {
-  // Frei bleiben nur Dinge, die die Anmeldeseite selbst braucht.
-  matcher: ['/((?!assets/css/|assets/fonts/|favicon\\.svg|favicon\\.ico|apple-touch-icon\\.png|robots\\.txt).*)'],
+  // Frei bleiben nur Dinge, die die Anmeldeseite selbst braucht – und /api/jobs (öffentliche Stellenliste von heyrecruit, nichts Vertrauliches).
+  matcher: ['/((?!api/jobs|assets/css/|assets/fonts/|favicon\\.svg|favicon\\.ico|apple-touch-icon\\.png|robots\\.txt).*)'],
 };
 
 const COOKIE = 'drf_zugang';
@@ -63,7 +63,7 @@ function page(error) {
 <title>Anmelden | Dr. Andreas Frank, Steuerberater</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FCF7F8">
-<link rel="stylesheet" href="/assets/css/style.css?v=cf659571">
+<link rel="stylesheet" href="/assets/css/style.css?v=f887f0cd">
 <link rel="icon" href="/favicon.svg?v=c256185e" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=c256185e" sizes="32x32">
 </head>

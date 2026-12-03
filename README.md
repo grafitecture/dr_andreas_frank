@@ -8,7 +8,9 @@ Signatur ist die **doppelte Unterstreichung** (in der Buchhaltung: die Endsumme)
 
 | Datei | URL auf Vercel | Inhalt |
 |---|---|---|
-| `index.html` | `/` | Startseite: Headline „Belege, Fristen, Fragen? Wir sorgen für Ruhe.“, Leistungsbereich „Alles, was zählt.“ (Leistungen, Ablauf, Zitat), Team, Umzug, Karriere (Foto, Button „Werde Teil unseres Teams“ auf die Karriereseite https://drfrank-steuer.deine-wunschkanzlei.de/ wie auf der alten Website), Kontakt |
+| `index.html` | `/` | Startseite: Headline „Belege, Fristen, Fragen? Wir sorgen für Ruhe.“, Leistungsbereich „Alles, was zählt.“ (Leistungen, Ablauf, Zitat), Umzug, Karriere (Foto, Button „Offene Stellen ansehen“ auf /karriere), Kontakt. Der Team-Bereich wurde am 03.12.2026 komplett entfernt |
+| `karriere.html` | `/karriere` | Karriereseite (seit 03.12.2026): alle Inhalte der Recruiting-Seite drfrank-steuer.deine-wunschkanzlei.de in der Du-Form – Einstieg mit Eckdaten, Arbeitgeber, 12 Vorteile, Entwicklung, offene Stellen (live), Bewerbung in 4 Schritten, FAQ, Kontakt |
+| `api/jobs.js` | `/api/jobs` | Vercel Function: holt die offenen Stellen aus heyrecruit (siehe „Karriereseite“) |
 | `faq.html` | `/faq` | Häufige Fragen, Stand 20.11.2026, mit Steuer-Spickzettel 2026/2027 und FAQ-Schema (JSON-LD). Themenblock „Digital und KI“ (drei Fragen) am 03.12.2026 auf Wunsch komplett entfernt |
 | `impressum.html` | `/impressum` | Impressum nach § 5 DDG inkl. berufsrechtlicher Angaben |
 | `datenschutz.html` | `/datenschutz` | Datenschutzerklärung für Hosting bei Vercel |
@@ -43,7 +45,7 @@ Wer einen anderen Mailanbieter (z. B. mit Sitz in der EU) nutzen möchte, passt 
 
 Gelb markierte Stellen (`<mark class="todo">`) in Impressum und Datenschutz ausfüllen bzw. entfernen.
 
-- [ ] **Team vervollständigen.** Seit 03.12.2026 zeigt die Website nur echte Fotos von Dr. Frank; alle KI-generierten Personenbilder sind gelöscht. Die fünf übrigen Teammitglieder (Namen, Rollen und Texte erfunden) stehen ohne Foto da, mit ihrem Zeichen auf heller Fläche. Vor Veröffentlichung echte Namen und Fotos einsetzen oder die Karten entfernen; Fotograf/in im Bildnachweis des Impressums eintragen.
+- [ ] **Team:** Der Team-Bereich mit den erfundenen Personen ist seit 03.12.2026 komplett entfernt (auch Menüpunkt und Bilder). Falls er zurückkommen soll: echte Namen und Fotos. Fotograf/in im Bildnachweis des Impressums eintragen.
 - [ ] Zitat von Dr. Frank („Eine gute Steuererklärung …“) freigeben lassen oder ersetzen.
 - [ ] USt-IdNr. ergänzen oder Abschnitt löschen; räumlichen Geltungsbereich der Berufshaftpflicht ergänzen.
 - [ ] Umzug: Postleitzahl der Schwalbenstraße 2 (angenommen: 68309) und Umzugstermin bestätigen.
@@ -64,8 +66,8 @@ Lizenz: SIL Open Font License 1.1 (https://openfontlicense.org).
 **Typo-Skala** (Perfect Fourth, mit `clamp()` von 360 bis 1440 px Viewport):
 h1 5.61rem · h2 4.209rem · h3 3.157rem · h4 2.369rem · h5 1.777rem · h6 1.333rem · p 1rem · small 0.75rem · xs 0.563rem.
 
-**Zeichen:** § Paragraf · Σ Summe · € Euro · % Prozent · = Gleich · + Plus – je eines steht als Kreis am Porträt jedes Teammitglieds; solange ein Foto fehlt, steht das Zeichen groß auf einer hellen Fläche (`.member__photo--leer`). Die Zeile „Lieblingszeichen: …“ unter den Personen und der Satz dazu im Team-Intro wurden am 27.11.2026 auf Wunsch entfernt.
-Weitere Elemente: Textmarker auf „Ruhe.“ sowie dezent auf „zuhören.“ (Team) und „Erst reden.“ (Kontakt), Umzugs-Abschnitt mit der neuen Adresse in feiner Schrift.
+**Zeichen:** § Paragraf · Σ Summe · € Euro · % Prozent · = Gleich · + Plus – standen als Kreis an den Porträts im Team-Bereich (am 03.12.2026 entfernt); auf der Karriereseite markiert ein „+“ die Vorteile.
+Weitere Elemente: Textmarker auf „Ruhe.“ sowie dezent auf „Erst reden.“ (Kontakt); „zuhören.“ ist mit der Team-Überschrift entfallen, Umzugs-Abschnitt mit der neuen Adresse in feiner Schrift.
 
 **Leistungsbereich (`#leistungen`, seit 27.11.2026):** Leistungen und Ablauf stehen in einem einzigen dunkelblauen Bereich, damit man alles an einer Stelle liest. Reihenfolge: drei helle Karten (privat, Unternehmen, Vereine; Überschrift, Satz und Liste bündig, Haken in Ruby) · „Vom Schuhkarton zum Steuerbescheid.“ (vier Schritte, Nummern in Ruby-Kreisen) · Zitat von Dr. Frank mit Termin- und Telefon-Button (mobil ohne Buttons, die Leiste unten übernimmt). Das Zitat steht auf Dunkelblau und hat deshalb keinen Textmarker. Auf Wunsch ersatzlos entfernt: „Die KI sortiert. Wir denken mit.“ (vier Eigenschaften, Datenschutz-Hinweis zur KI), „Technik spart Zeit. Die nehmen wir uns für Sie.“ mit Beratungsbild, die doppelte Linie über dem Zitat, das Teamwork-Bild und das Gruppenfoto im Team-Bereich (Bilddateien am 03.12.2026 gelöscht). Im Menü steht nur noch „Leistungen“.
 
@@ -92,7 +94,7 @@ Seit 03.12.2026 nur echte Fotos von Dr. Andreas Frank (Fotoshooting, Originale �
 | Datei | Original | Einsatz |
 |---|---|---|
 | `dr-frank-hero-v2-560/800/1200.webp` | Portrait_Anzeige-09, 4 : 5; links um Schulter und Hintergrund erweitert (Higgsfield Outpaint, 03.12.2026), Dr. Frank steht mittig. Das Originalfoto ist unverändert eingesetzt, nur der linke Rand ist generiert | Startseite oben |
-| `dr-frank-team-480/800.webp` | Portrait_Anzeige-04, 4 : 5 | Team, Karte Dr. Frank |
+| (gelöscht 03.12.2026) `dr-frank-team-480/800.webp` | Portrait_Anzeige-04, 4 : 5 | war Teamkarte Dr. Frank, mit dem Team-Bereich entfernt |
 | `dr-frank-kanzlei-960/1600.webp` | Portrait_Anzeige-08, 3 : 2 (Desktop per CSS 2 : 1) | Karriere, über dem Text |
 
 Alle KI-generierten Personenbilder (Higgsfield) wurden am 03.12.2026 gelöscht. Bilder werden 30 Tage gecacht – neue Fotos deshalb immer unter neuem Dateinamen einbinden.
@@ -100,4 +102,12 @@ Alle KI-generierten Personenbilder (Higgsfield) wurden am 03.12.2026 gelöscht. 
 
 ## Karriereseite
 
-Die Stellenangebote liegen extern bei deine-wunschkanzlei.de: https://drfrank-steuer.deine-wunschkanzlei.de/ (wie auf der bisherigen Website drfrank-steuer.de). Verlinkt seit 03.12.2026 im Karriere-Abschnitt der Startseite (Button „Werde Teil unseres Teams“, Text wie auf der alten Seite) und als „Karriere“ in der Fußzeile aller Seiten, jeweils in neuem Fenster. „Karriere“ im Hauptmenü springt zum Abschnitt auf der Startseite.
+**Wie die Bewerbung läuft:** Die Kanzlei nutzt das Bewerberportal heyrecruit (https://drfrank-steuer.heyrecruit.de, eingerichtet von der Recruiting-Agentur Solutions OD, die auch die Seite drfrank-steuer.deine-wunschkanzlei.de baut). Dort steht jede Stelle mit Aufgaben, Profil und Vorteilen. Bewerben: Lebenslauf hochladen (wird ausgelesen und füllt das Formular vor), Anrede, Name, E-Mail, Mobilnummer, optional Gehaltsvorstellung und Starttermin, Datenschutz-Häkchen – kein Anschreiben; alternativ per WhatsApp (Chat mit der Agentur-Nummer, Stellenkennung wird mitgeschickt). Danach laut Recruiting-Seite: kurze Fragen, Kennenlernen, Probetag im Team. heyrecruit setzt Cookie-Banner und Google Tag Manager ein.
+
+**Auf unserer Website:** `karriere.html` zeigt alle Inhalte selbst (eigenes Design, keine Fremd-Skripte, keine Cookies). Die Stellenliste kommt live aus heyrecruit:
+- `api/jobs.js` ruft serverseitig https://drfrank-steuer.heyrecruit.de/?page=jobs ab und liest das JSON, das heyrecruit dort zu jeder Stelle mitliefert (Titel, Untertitel, Beschäftigungsart, Ort, Anzeigentext). Antwort als JSON, bei Vercel 30 Minuten gecacht. Keine Zugangsdaten nötig.
+- `assets/js/karriere.js` lädt `/api/jobs` und ersetzt damit die Liste im HTML (aufklappbar: Aufgaben und Profil, Buttons „Jetzt bewerben“ und „Ganze Stellenanzeige“ in neuem Fenster). Antwortet die Funktion nicht, bleibt der Stand im HTML stehen (Stand 03.12.2026, sechs Stellen). Neue oder gelöschte Stellen in heyrecruit erscheinen also automatisch.
+- `/api/jobs` ist von der Anmeldeseite (middleware.js) ausgenommen – öffentliche Daten.
+- „Karriere“ im Menü aller Seiten und in der Fußzeile führt auf `/karriere`; die Startseite zeigt im Karriere-Abschnitt „Offene Stellen ansehen“. Die alte Seite deine-wunschkanzlei.de ist nicht mehr verlinkt.
+
+**Offen:** Teamgröße widerspricht sich auf der Recruiting-Seite („5-köpfiges Team“ oben, „Team aus 10 Mitarbeitenden“ im Text und in allen Anzeigen) – auf unserer Seite steht deshalb vorerst keine Zahl. Tippfehler „Merjährige“ in den Anzeigen Finanz-/Bilanzbuchhalter, Steuerfachwirt, Steuerfachangestellter direkt in heyrecruit korrigieren (erscheint sonst auch bei uns). Datenschutzerklärung Abschnitt 6: Rolle von heyrecruit/Agentur und Speicherdauer klären (gelb markiert).
