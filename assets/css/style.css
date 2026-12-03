@@ -417,6 +417,21 @@ fieldset.field legend { padding: 0; margin-bottom: .5rem; }
 .faq-item__body li { padding-left: 1.25rem; position: relative; margin-bottom: .4rem; }
 .faq-item__body li::before { content: ""; position: absolute; left: 0; top: .7em; width: .5rem; height: 2px; background: var(--ruby); }
 .faq-item__body .note { font-size: .9375rem; color: var(--ink-soft); border-left: 3px solid var(--sky); padding-left: 1rem; }
+/* FAQ-Gruppe „Karriere und Bewerbung“: Bordeaux-Fläche wie der Karriere-Balken der Startseite (03.12.2026) */
+.faq-nav a[href="#karriere"] span { color: var(--ruby); }
+.faq-group--karriere { background: var(--ruby); color: var(--snow); border-radius: var(--radius-l); padding: clamp(1.75rem, 4vw, 3.5rem); }
+.faq-group--karriere .faq-group__head span { color: color-mix(in srgb, var(--snow) 55%, transparent); }
+.faq-group--karriere .faq-item, .faq-group--karriere .faq-item:last-of-type { border-color: color-mix(in srgb, var(--snow) 22%, transparent); }
+.faq-group--karriere .faq-item summary:hover { color: var(--white); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.faq-group--karriere .faq-item summary::after { border-color: color-mix(in srgb, var(--snow) 45%, transparent); color: var(--snow); }
+.faq-group--karriere .faq-item[open] summary::after { background: var(--snow); border-color: var(--snow); color: var(--ruby); }
+.faq-group--karriere .faq-item__body { color: color-mix(in srgb, var(--snow) 88%, transparent); }
+.faq-group--karriere a:not(.btn) { color: var(--snow); }
+.faq-group--karriere a:not(.btn):hover { color: var(--white); }
+.faq-group--karriere .btn-row { margin-top: 2rem; }
+.faq-group--karriere .btn--primary { background: var(--snow); color: var(--ruby); }
+.faq-group--karriere .btn--primary:hover { background: var(--white); color: var(--ruby-deep); }
+.faq-group--karriere :focus-visible { outline-color: var(--sky); }
 
 .cta-band { background: var(--ink); color: var(--snow); border-radius: var(--radius-l); padding: clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; margin-bottom: clamp(3rem, 6vw, 5rem); }
 .cta-band h2 { font-size: var(--fs-h3); margin-bottom: .75rem; color: var(--snow); }
@@ -465,10 +480,6 @@ mark.todo { background: #FFF1B8; color: var(--ink); padding: 0 .2em; border-radi
 .k-benefit h3::before { content: "+"; color: var(--ruby); font-weight: 500; margin-right: .6rem; }
 .k-benefit p { color: var(--ink-soft); margin: 0; }
 
-.k-steps { --rule: var(--slate); --on: var(--ink-soft); }   /* Ablauf-Schritte auf hellem Grund */
-.k-steps .step h3 { font-size: var(--fs-h6); font-weight: 500; letter-spacing: 0; line-height: 1.3; margin-bottom: .6rem; }
-.k-path .step__no { background: var(--white); color: var(--ruby); box-shadow: inset 0 0 0 1.5px var(--ruby); }
-.k-path .step:last-child .step__no { background: var(--ruby); color: var(--snow); box-shadow: none; }
 
 /* Offene Stellen: aufklappbar, Bewerben auf heyrecruit (neues Fenster) */
 .k-jobs-wrap { background: var(--slate-soft); }
@@ -498,10 +509,9 @@ mark.todo { background: #FFF1B8; color: var(--ink); padding: 0 .2em; border-radi
 .jobs-note { margin: 1.5rem 0 0; font-size: .9375rem; color: var(--ink-soft); max-width: 70ch; }
 .jobs-status { font-size: .9375rem; color: var(--ink-soft); margin: 0 0 1rem; min-height: 1.5em; }
 
-.k-faq { max-width: 52rem; }
 .k-contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; margin-bottom: 0; }
 .k-contact__person { margin: 1.5rem 0 0; color: var(--slate); font-size: .9375rem; }
-.k-contact__person a { color: var(--snow); }
+.k-contact a:not(.btn) { color: var(--snow); }
 
 @media (max-width: 1100px) {
   .k-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }

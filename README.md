@@ -9,11 +9,11 @@ Signatur ist die **doppelte Unterstreichung** (in der Buchhaltung: die Endsumme)
 | Datei | URL auf Vercel | Inhalt |
 |---|---|---|
 | `index.html` | `/` | Startseite: Headline „Belege, Fristen, Fragen? Wir sorgen für Ruhe.“, Leistungsbereich „Alles, was zählt.“ (Leistungen, Ablauf, Termin/Telefon), Umzug, Karriere-Balken in Bordeaux („Zahlenmensch mit Herz gesucht.“, ein Satz, Button „Zur Karriereseite“; seit 03.12.2026 ohne Foto, Liste und Mail-Button), Kontakt. Der Team-Bereich wurde am 03.12.2026 komplett entfernt |
-| `karriere.html` | `/karriere` | Karriereseite (seit 03.12.2026): alle Inhalte der Recruiting-Seite drfrank-steuer.deine-wunschkanzlei.de in der Du-Form – Einstieg mit Eckdaten (ohne Foto), Arbeitgeber, 12 Vorteile, Entwicklung, offene Stellen (live), Bewerbung in 4 Schritten, FAQ, Kontakt |
+| `karriere.html` | `/karriere` | Karriereseite (seit 03.12.2026): alle Inhalte der Recruiting-Seite drfrank-steuer.deine-wunschkanzlei.de in der Du-Form – Einstieg mit Eckdaten (ohne Foto), Arbeitgeber, 12 Vorteile, offene Stellen (live), Kontakt (mit Link zu den Karriere-FAQ). Die Blöcke „Deine Entwicklungsmöglichkeiten“ und „Dein Weg zu uns“ wurden am 03.12.2026 gelöscht, die FAQ sind auf die FAQ-Seite umgezogen |
 | `bewerbung.html` | `/bewerbung` | Eigene Bewerberseite (seit 03.12.2026): Stelle wählen (mit Stellenanzeige, Teilen), Unterlagen hochladen, Kontaktdaten, Datenschutz, absenden; Danke-Ansicht. `?stelle=<ID>` wählt die Stelle vor, `?stelle=initiativ` die Initiativbewerbung |
 | `api/jobs.js` | `/api/jobs` | Vercel Function: holt die offenen Stellen aus heyrecruit (siehe „Karriereseite“) |
 | `api/bewerbung.js` | `/api/bewerbung` | Vercel Function: nimmt Bewerbungen an und gibt sie an heyrecruit (REST-API) oder per E-Mail weiter (siehe „Bewerberseite“) |
-| `faq.html` | `/faq` | Häufige Fragen, Stand 20.11.2026, mit Steuer-Spickzettel 2026/2027 und FAQ-Schema (JSON-LD). Themenblock „Digital und KI“ (drei Fragen) am 03.12.2026 auf Wunsch komplett entfernt |
+| `faq.html` | `/faq` | Häufige Fragen, Stand 20.11.2026, mit Steuer-Spickzettel 2026/2027 und FAQ-Schema (JSON-LD). Themenblock „Digital und KI“ (drei Fragen) am 03.12.2026 auf Wunsch komplett entfernt. Neu am 03.12.2026: Gruppe „Karriere und Bewerbung“ (`#karriere`, fünf Fragen in der Du-Form, auch im JSON-LD) als Bordeaux-Fläche abgesetzt, mit Button zu den offenen Stellen |
 | `impressum.html` | `/impressum` | Impressum nach § 5 DDG inkl. berufsrechtlicher Angaben |
 | `datenschutz.html` | `/datenschutz` | Datenschutzerklärung für Hosting bei Vercel |
 | `404.html` | – | Fehlerseite |
