@@ -1,4 +1,4 @@
-/* Karriereseite: offene Stellen live aus dem Bewerberportal (heyrecruit) über /api/jobs.
+/* Karriereseite: offene Stellen live aus dem Bewerbermanagement (heyrecruit) über /api/jobs; „Jetzt bewerben“ führt auf /bewerbung.
    Im HTML steht bereits ein Stand der Liste. Antwortet /api/jobs nicht (z. B. lokal per Doppelklick geöffnet),
    bleibt dieser Stand einfach stehen. Alles wird mit textContent gebaut – kein fremdes HTML auf der Seite. */
 (function () {
@@ -12,29 +12,6 @@
     if (cls) n.className = cls;
     if (text) n.textContent = text;
     return n;
-  }
-  function icon(id) {
-    var ns = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'icon');
-    svg.setAttribute('aria-hidden', 'true');
-    var use = document.createElementNS(ns, 'use');
-    use.setAttribute('href', '#' + id);
-    svg.appendChild(use);
-    return svg;
-  }
-  function link(cls, href, label, hidden, iconId) {
-    var a = el('a', cls);
-    a.href = href;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    if (iconId) a.appendChild(icon(iconId));
-    a.appendChild(document.createTextNode(label));
-    a.appendChild(el('span', 'visually-hidden', hidden));
-    return a;
-  }
-  function safeUrl(u) {
-    return /^https:\/\/drfrank-steuer\.heyrecruit\.de\//.test(u || '') ? u : 'https://drfrank-steuer.heyrecruit.de/?page=jobs';
   }
 
   function render(job) {
@@ -60,8 +37,10 @@
     if (cols.children.length) body.appendChild(cols);
 
     var row = el('div', 'btn-row');
-    row.appendChild(link('btn btn--primary', safeUrl(job.applyUrl), 'Jetzt bewerben', ' (Bewerberportal, öffnet in neuem Fenster)', 'i-extern'));
-    row.appendChild(link('btn btn--ghost', safeUrl(job.url), 'Ganze Stellenanzeige', ' (öffnet in neuem Fenster)'));
+    var apply = el('a', 'btn btn--primary', 'Jetzt bewerben');
+    apply.href = 'bewerbung.html?stelle=' + encodeURIComponent(job.id);
+    apply.appendChild(el('span', 'visually-hidden', ': ' + job.title));
+    row.appendChild(apply);
     body.appendChild(row);
     det.appendChild(body);
     li.appendChild(det);

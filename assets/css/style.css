@@ -97,6 +97,7 @@ ul { padding: 0; margin: 0; list-style: none; }
 .lead { font-size: var(--fs-h6); line-height: 1.5; font-weight: 300; max-width: 46ch; }
 .muted { color: var(--ink-soft); }
 
+[hidden] { display: none !important; }
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
@@ -316,7 +317,7 @@ a.contact-line:hover strong { color: var(--ruby); }
 .field { display: grid; gap: .4rem; margin-bottom: 1.1rem; }
 .field label, .field legend { font-weight: 500; font-size: .9375rem; }
 .field .opt { font-weight: 400; color: var(--ink-soft); }
-.field input[type="text"], .field input[type="email"], .field input[type="tel"], .field input[type="password"], .field textarea {
+.field input[type="text"], .field input[type="email"], .field input[type="tel"], .field input[type="password"], .field input[type="date"], .field textarea {
   width: 100%; font: inherit; color: var(--ink); background: var(--white);
   border: 1.5px solid var(--slate); border-radius: var(--radius-s); padding: .8rem .9rem; min-height: 3rem;
   transition: border-color .2s var(--ease);
@@ -523,6 +524,112 @@ mark.todo { background: #FFF1B8; color: var(--ink); padding: 0 .2em; border-radi
   .job__item summary { grid-template-columns: minmax(0, 1fr) auto; }
   .job__meta { grid-column: 1; grid-row: 2; white-space: normal; }
   .job__item summary::after { grid-column: 2; grid-row: 1 / 3; }
+}
+
+/* ---------- Bewerberseite (/bewerbung) ----------
+   Drei Schritte in einem Formular: Stelle wählen · Unterlagen · Kontaktdaten. Versand über api/bewerbung.js. */
+.b-hero { padding-bottom: clamp(2rem, 4vw, 3rem); }
+.b-hero h1 { max-width: 14ch; }
+.b-back { display: inline-block; margin-bottom: 1.5rem; font-size: .9375rem; color: var(--ink-soft); text-decoration: none; }
+.b-back:hover { color: var(--ruby); }
+.b-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; padding-bottom: var(--section); }
+.b-form { background: var(--white); border-radius: var(--radius-l); padding: clamp(1.25rem, 4vw, 3rem); }
+.b-step { border: 0; margin: 0; padding: 0 0 clamp(2rem, 4vw, 2.75rem); min-width: 0; }
+.b-step + .b-step { border-top: 1px solid var(--slate); padding-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+.b-step__head { display: flex; align-items: center; gap: .9rem; padding: 0; margin-bottom: 1.5rem; font-size: var(--fs-h5); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; }
+.b-step__no { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--ruby); color: var(--snow); font-size: 1.05rem; font-weight: 500; }
+.b-hint { color: var(--ink-soft); margin: -.5rem 0 1rem; }
+.b-error { color: var(--ruby); font-size: .9375rem; font-weight: 500; margin: .35rem 0 0; }
+.b-alert { margin: 0 0 1.5rem; font-size: .9375rem; }
+.b-small { margin: 1.25rem 0 0; font-size: var(--fs-small); color: var(--ink-soft); }
+[aria-invalid="true"] { border-color: var(--ruby) !important; }
+
+/* Stellenauswahl als Karten */
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.pick { position: relative; display: block; cursor: pointer; }
+.pick input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pick__box { display: grid; gap: .2rem; height: 100%; padding: .9rem 1rem .95rem 2.9rem; border: 1.5px solid var(--slate); border-radius: var(--radius-m); background: var(--white); position: relative; transition: border-color .15s var(--ease), background-color .15s var(--ease); }
+.pick__box::before { content: ""; position: absolute; left: 1rem; top: 1.05rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 1.5px solid var(--slate); background: var(--white); }
+.pick:hover .pick__box { border-color: var(--air); }
+.pick input:checked + .pick__box { border-color: var(--ruby); background: color-mix(in srgb, var(--ruby) 5%, var(--white)); }
+.pick input:checked + .pick__box::before { border: 5px solid var(--ruby); }
+.pick input:focus-visible + .pick__box { outline: 3px solid var(--sky); outline-offset: 2px; }
+.pick__title { font-weight: 500; line-height: 1.3; }
+.pick__meta { font-size: .875rem; color: var(--ink-soft); }
+.pick--initiativ .pick__box { border-style: dashed; }
+.b-job { margin-top: 1.25rem; padding: 1.25rem 1.25rem 1rem; border-radius: var(--radius-m); background: var(--slate-soft); }
+.b-job__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.b-job__title { font-weight: 600; margin: 0; }
+.b-job__meta { color: var(--ink-soft); font-size: .9375rem; margin: .2rem 0 0; }
+.b-share { flex: none; display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .8rem; border: 1.5px solid var(--slate); border-radius: 999px; background: var(--white); color: var(--ink); font: inherit; font-size: .875rem; font-weight: 500; cursor: pointer; }
+.b-share .icon { width: 1.1rem; height: 1.1rem; }
+.b-share:hover { border-color: var(--ruby); color: var(--ruby); }
+.b-job__ad { margin-top: 1rem; }
+.b-job__ad summary { cursor: pointer; font-weight: 500; color: var(--ruby); }
+.b-job__ad .job__cols { margin: 1.25rem 0 .5rem; }
+.b-more { display: inline-block; font-size: .9375rem; color: var(--ruby); font-weight: 500; }
+
+/* Upload */
+.drop { position: relative; display: grid; justify-items: center; gap: .35rem; text-align: center; padding: clamp(1.5rem, 4vw, 2.25rem) 1rem; border: 2px dashed var(--slate); border-radius: var(--radius-m); background: var(--snow); cursor: pointer; transition: border-color .15s var(--ease), background-color .15s var(--ease); }
+.drop:hover, .drop.is-over { border-color: var(--ruby); background: color-mix(in srgb, var(--ruby) 4%, var(--white)); }
+.drop.has-files { padding-block: 1.1rem; }
+.drop.has-files .drop__icon { display: none; }
+.drop__icon { width: 2.25rem; height: 2.25rem; color: var(--ruby); }
+.drop__text { margin: 0; }
+.drop__pick { color: var(--ruby); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.drop__formats { margin: 0; font-size: .875rem; color: var(--ink-soft); }
+.drop__input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.drop__input:focus-visible + * , .drop:focus-within { outline: 3px solid var(--sky); outline-offset: 2px; }
+.files { margin: .75rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+.file { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .75rem; align-items: center; padding: .6rem .6rem .6rem 1rem; border: 1px solid var(--slate); border-radius: var(--radius-s); background: var(--white); }
+.file__info { display: grid; min-width: 0; }
+.file__name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file__size { font-size: .8125rem; color: var(--ink-soft); }
+.file__type { font: inherit; font-size: .875rem; padding: .45rem .6rem; border: 1.5px solid var(--slate); border-radius: var(--radius-s); background: var(--white); color: var(--ink); }
+.file__remove { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); cursor: pointer; }
+.file__remove:hover { background: var(--slate-soft); color: var(--ruby); }
+.b-cv { margin: .75rem 0 0; color: var(--air-deep); font-weight: 500; }
+
+/* Absenden */
+.b-submit { border-top: 1px solid var(--slate); padding-top: clamp(1.25rem, 3vw, 1.75rem); }
+.b-send { width: 100%; justify-content: center; min-height: 3.5rem; font-size: 1.0625rem; }
+.b-send[disabled] { opacity: .6; cursor: progress; }
+.b-fallback { margin-top: 1rem; padding: 1rem 1.25rem; border-radius: var(--radius-m); background: var(--slate-soft); }
+.b-fallback p { margin: 0 0 .75rem; font-weight: 500; }
+
+/* Seitenleiste */
+.b-aside { position: sticky; top: calc(var(--header-end) + 1.5rem); display: grid; gap: 1rem; }
+.b-card { background: var(--white); border-radius: var(--radius-m); padding: 1.5rem; }
+.b-card h2 { font-size: var(--fs-h6); font-weight: 500; letter-spacing: 0; margin-bottom: .5rem; }
+.b-card p { color: var(--ink-soft); margin: 0 0 1rem; }
+.b-card .btn { width: 100%; justify-content: center; }
+.b-card--quiet { background: transparent; border: 1px solid var(--slate); }
+.b-contact { display: grid; gap: .5rem; margin: 0 !important; }
+.b-contact a { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); font-weight: 500; text-decoration: none; }
+.b-contact a:hover { color: var(--ruby); }
+.b-contact .icon { width: 1.25rem; height: 1.25rem; color: var(--ruby); }
+.b-next { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: .6rem; }
+.b-next li { counter-increment: n; display: grid; grid-template-columns: 1.6rem 1fr; gap: .5rem; color: var(--ink-soft); font-size: .9375rem; }
+.b-next li::before { content: counter(n); display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1.5px solid var(--ruby); color: var(--ruby); font-size: .8125rem; font-weight: 600; }
+
+/* Danke */
+.b-done { grid-column: 1 / -1; max-width: 46rem; padding-block: clamp(2rem, 6vw, 4rem); outline: none; }
+.b-done__icon { width: 3.5rem; height: 3.5rem; padding: .7rem; border-radius: 50%; background: var(--ruby); color: var(--snow); stroke-width: 2.2; margin-bottom: 1.5rem; }
+.b-done h2 { font-size: var(--fs-h3); margin-bottom: 1.25rem; }
+.b-done .lead { margin-bottom: 1.75rem; }
+.b-done .b-next { margin-bottom: 2rem; }
+
+@media (max-width: 960px) {
+  .b-layout { grid-template-columns: 1fr; }
+  .b-aside { position: static; }
+}
+@media (max-width: 680px) {
+  .picks { grid-template-columns: 1fr; }
+  .b-form { padding: 1.25rem 1rem 1.5rem; border-radius: var(--radius-m); margin-inline: calc(var(--gutter) * -0.5); }
+  .file { grid-template-columns: minmax(0, 1fr) auto; }
+  .file__type { grid-column: 1; grid-row: 2; justify-self: start; }
+  .file__remove { grid-column: 2; grid-row: 1 / 3; }
+  .b-job__head { flex-direction: column; }
 }
 
 /* ---------- Responsiv ---------- */

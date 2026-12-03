@@ -10,7 +10,9 @@ Signatur ist die **doppelte Unterstreichung** (in der Buchhaltung: die Endsumme)
 |---|---|---|
 | `index.html` | `/` | Startseite: Headline „Belege, Fristen, Fragen? Wir sorgen für Ruhe.“, Leistungsbereich „Alles, was zählt.“ (Leistungen, Ablauf, Zitat), Umzug, Karriere (Foto, Button „Offene Stellen ansehen“ auf /karriere), Kontakt. Der Team-Bereich wurde am 03.12.2026 komplett entfernt |
 | `karriere.html` | `/karriere` | Karriereseite (seit 03.12.2026): alle Inhalte der Recruiting-Seite drfrank-steuer.deine-wunschkanzlei.de in der Du-Form – Einstieg mit Eckdaten, Arbeitgeber, 12 Vorteile, Entwicklung, offene Stellen (live), Bewerbung in 4 Schritten, FAQ, Kontakt |
+| `bewerbung.html` | `/bewerbung` | Eigene Bewerberseite (seit 03.12.2026): Stelle wählen (mit Stellenanzeige, Teilen), Unterlagen hochladen, Kontaktdaten, Datenschutz, absenden; Danke-Ansicht. `?stelle=<ID>` wählt die Stelle vor, `?stelle=initiativ` die Initiativbewerbung |
 | `api/jobs.js` | `/api/jobs` | Vercel Function: holt die offenen Stellen aus heyrecruit (siehe „Karriereseite“) |
+| `api/bewerbung.js` | `/api/bewerbung` | Vercel Function: nimmt Bewerbungen an und gibt sie an heyrecruit (REST-API) oder per E-Mail weiter (siehe „Bewerberseite“) |
 | `faq.html` | `/faq` | Häufige Fragen, Stand 20.11.2026, mit Steuer-Spickzettel 2026/2027 und FAQ-Schema (JSON-LD). Themenblock „Digital und KI“ (drei Fragen) am 03.12.2026 auf Wunsch komplett entfernt |
 | `impressum.html` | `/impressum` | Impressum nach § 5 DDG inkl. berufsrechtlicher Angaben |
 | `datenschutz.html` | `/datenschutz` | Datenschutzerklärung für Hosting bei Vercel |
@@ -105,9 +107,30 @@ Alle KI-generierten Personenbilder (Higgsfield) wurden am 03.12.2026 gelöscht. 
 **Wie die Bewerbung läuft:** Die Kanzlei nutzt das Bewerberportal heyrecruit (https://drfrank-steuer.heyrecruit.de, eingerichtet von der Recruiting-Agentur Solutions OD, die auch die Seite drfrank-steuer.deine-wunschkanzlei.de baut). Dort steht jede Stelle mit Aufgaben, Profil und Vorteilen. Bewerben: Lebenslauf hochladen (wird ausgelesen und füllt das Formular vor), Anrede, Name, E-Mail, Mobilnummer, optional Gehaltsvorstellung und Starttermin, Datenschutz-Häkchen – kein Anschreiben; alternativ per WhatsApp (Chat mit der Agentur-Nummer, Stellenkennung wird mitgeschickt). Danach laut Recruiting-Seite: kurze Fragen, Kennenlernen, Probetag im Team. heyrecruit setzt Cookie-Banner und Google Tag Manager ein.
 
 **Auf unserer Website:** `karriere.html` zeigt alle Inhalte selbst (eigenes Design, keine Fremd-Skripte, keine Cookies). Die Stellenliste kommt live aus heyrecruit:
-- `api/jobs.js` ruft serverseitig https://drfrank-steuer.heyrecruit.de/?page=jobs ab und liest das JSON, das heyrecruit dort zu jeder Stelle mitliefert (Titel, Untertitel, Beschäftigungsart, Ort, Anzeigentext). Antwort als JSON, bei Vercel 30 Minuten gecacht. Keine Zugangsdaten nötig.
-- `assets/js/karriere.js` lädt `/api/jobs` und ersetzt damit die Liste im HTML (aufklappbar: Aufgaben und Profil, Buttons „Jetzt bewerben“ und „Ganze Stellenanzeige“ in neuem Fenster). Antwortet die Funktion nicht, bleibt der Stand im HTML stehen (Stand 03.12.2026, sechs Stellen). Neue oder gelöschte Stellen in heyrecruit erscheinen also automatisch.
-- `/api/jobs` ist von der Anmeldeseite (middleware.js) ausgenommen – öffentliche Daten.
-- „Karriere“ im Menü aller Seiten und in der Fußzeile führt auf `/karriere`; die Startseite zeigt im Karriere-Abschnitt „Offene Stellen ansehen“. Die alte Seite deine-wunschkanzlei.de ist nicht mehr verlinkt.
+- `api/jobs.js` ruft serverseitig https://drfrank-steuer.heyrecruit.de/?page=jobs ab und liest das JSON, das heyrecruit dort zu jeder Stelle mitliefert (Titel, Untertitel, Beschäftigungsart, Ort/Standort-ID, Anzeigentext). Antwort als JSON, bei Vercel 30 Minuten gecacht. Keine Zugangsdaten nötig. `/api/jobs` ist von der Anmeldeseite ausgenommen.
+- `assets/js/karriere.js` lädt `/api/jobs` und ersetzt damit die Liste im HTML (aufklappbar: Aufgaben und Profil, Button „Jetzt bewerben“ → `/bewerbung?stelle=<ID>`). Antwortet die Funktion nicht, bleibt der Stand im HTML stehen.
+- „Karriere“ im Menü aller Seiten und in der Fußzeile führt auf `/karriere`. deine-wunschkanzlei.de ist nicht mehr verlinkt.
 
-**Offen:** Teamgröße widerspricht sich auf der Recruiting-Seite („5-köpfiges Team“ oben, „Team aus 10 Mitarbeitenden“ im Text und in allen Anzeigen) – auf unserer Seite steht deshalb vorerst keine Zahl. Tippfehler „Merjährige“ in den Anzeigen Finanz-/Bilanzbuchhalter, Steuerfachwirt, Steuerfachangestellter direkt in heyrecruit korrigieren (erscheint sonst auch bei uns). Datenschutzerklärung Abschnitt 6: Rolle von heyrecruit/Agentur und Speicherdauer klären (gelb markiert).
+## Bewerberseite
+
+`bewerbung.html` übernimmt die Funktionen von drfrank-steuer.heyrecruit.de – ohne Cookies, Google Tag Manager und reCAPTCHA:
+
+| heyrecruit | eigene Seite |
+|---|---|
+| Stellenliste, Stellenanzeige (Aufgaben, Profil, Vorteile) | Schritt 1: Stellen als Auswahlkarten (live aus `/api/jobs`), darunter „Stellenanzeige lesen“; „Initiativbewerbung“ zusätzlich |
+| „Stellenanzeige teilen“ | Button „Teilen“ (Teilen-Menü des Geräts bzw. Link kopieren); die Adresse enthält `?stelle=<ID>` |
+| Dokumente hochladen (PDF, Word, JPG, PNG), Lebenslauf wird ausgelesen und füllt das Formular vor | Schritt 2: Ablegen oder auswählen, bis 5 Dateien, Art je Datei (Lebenslauf, Zeugnis, Anschreiben, Sonstiges). Fotos über 900 KB werden im Browser verkleinert. Zusammen höchstens 3 MB (Vercel nimmt bis 4,5 MB pro Anfrage an). Auslesen über heyrecruit `cv/extract`, sobald die Zugangsdaten gesetzt sind |
+| Anrede, Vorname, Nachname, E-Mail, Mobilnummer (Pflicht), Gehaltsvorstellung, frühester Eintritt | Schritt 3: dieselben Felder |
+| Datenschutz-Häkchen | Häkchen mit Link auf Datenschutzerklärung Abschnitt 6 (`#bewerbungen`) |
+| Bewerben per WhatsApp | Kasten „Lieber per WhatsApp?“, Link mit Stellenkennung `<Job-ID>_<Standort-ID>` an die bisherige Nummer |
+| „Danke“-Seite | Danke-Ansicht mit den nächsten Schritten |
+
+**Versand (`api/bewerbung.js`):**
+1. **heyrecruit (bevorzugt):** offizielle REST-API `https://app.heyrecruit.de/api/v2` – `auth` (Client-ID/Secret → Token), `jobs/view` (Frage-ID des Dokumenten-Uploads je Stellenformular), `applicant-jobs/apply` (Bewerbung mit Dateien, Base64), `cv/extract` (Lebenslauf auslesen). Felder wie im heyrecruit-Formular: `gender`, `first_name`, `last_name`, `email`, `mobile_phone`, `salary`, `earliest_begin_date` (TT.MM.JJJJ), `consent_form_accepted`, `job_id`, `company_location_id` (50962), `company_id` (5097). Die Bewerbung landet damit genau dort, wo auch die Portal- und WhatsApp-Bewerbungen landen.
+   Vercel-Variablen: `HEYRECRUIT_CLIENT_ID` (5097), `HEYRECRUIT_CLIENT_SECRET` (beginnt mit `SCOPE!`; heyrecruit → Einstellungen → Integration → REST-API, nur Administratoren, oder beim heyrecruit-Ansprechpartner anfragen), optional `HEYRECRUIT_INITIATIV_JOB` (ID einer Stelle „Initiativbewerbung“ in heyrecruit).
+2. **E-Mail (Ersatz):** über Resend wie das Kontaktformular – `RESEND_API_KEY`, `CONTACT_FROM`, `BEWERBUNG_TO` (sonst `CONTACT_TO`). Dateien als Anhang, Eingangsbestätigung an die Bewerberin bzw. den Bewerber (`BEWERBUNG_BESTAETIGUNG=0` schaltet sie ab). Wird genutzt, wenn heyrecruit nicht eingerichtet ist, nicht antwortet oder für Initiativbewerbungen ohne `HEYRECRUIT_INITIATIV_JOB`.
+3. **Nichts eingerichtet:** Antwort 503; die Seite zeigt dann „Im Bewerberportal“ (Link auf die heyrecruit-Anzeige) und „Per E-Mail“. Im Entwurf steht über dem Formular ein gelber Hinweis, solange kein Weg eingerichtet ist (`GET /api/bewerbung` meldet `bereit`).
+- Prüfungen: Pflichtfelder, E-Mail- und Telefonformat, Stelle muss in der aktuellen Liste stehen, Dateien nach Endung **und** Inhalt (PDF, DOC, DOCX, JPG, PNG), höchstens 5 Dateien und 3 MB. Schutz vor Spam: verstecktes Feld, Mindestzeit, höchstens 8 Anfragen pro IP in 10 Minuten. Fehler von heyrecruit (z. B. „bereits beworben“, Stelle nicht mehr aktiv) werden verständlich angezeigt.
+- Tests: Ablauf mit nachgebildeter heyrecruit-API und Resend geprüft (Anmeldung, Payload, Frage-ID, Validierung, Dateiprüfung, Größe, Lebenslauf-Auslesen, Initiativbewerbung per E-Mail, Honeypot) sowie im Browser auf Desktop und Mobil. Gegen die echte heyrecruit-API erst möglich, wenn die Zugangsdaten gesetzt sind.
+
+**Offen:** Teamgröße widerspricht sich auf der Recruiting-Seite („5-köpfiges Team“ oben, „Team aus 10 Mitarbeitenden“ im Text und in allen Anzeigen) – auf unserer Seite steht deshalb vorerst keine Zahl. Tippfehler „Merjährige“ in den Anzeigen Finanz-/Bilanzbuchhalter, Steuerfachwirt, Steuerfachangestellter direkt in heyrecruit korrigieren (erscheint sonst auch bei uns). Datenschutzerklärung Abschnitt 6 „Bewerbungen“: Anbieter von heyrecruit, Auftragsverarbeitung, Rechtsgrundlage und WhatsApp-Ablauf mit der Kanzlei klären (gelb markiert). Vor dem Livegang: heyrecruit-Zugangsdaten oder E-Mail-Versand in Vercel hinterlegen und eine Testbewerbung schicken.
