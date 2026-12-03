@@ -91,7 +91,7 @@ Seit 03.12.2026 nur echte Fotos von Dr. Andreas Frank (Fotoshooting, Originale �
 
 | Datei | Original | Einsatz |
 |---|---|---|
-| `dr-frank-hero-560/800/1200.webp` | Portrait_Anzeige-09, 4 : 5 | Startseite oben |
+| `dr-frank-hero-v2-560/800/1200.webp` | Portrait_Anzeige-09, 4 : 5; links um Schulter und Hintergrund erweitert (Higgsfield Outpaint, 03.12.2026), Dr. Frank steht mittig. Das Originalfoto ist unverändert eingesetzt, nur der linke Rand ist generiert | Startseite oben |
 | `dr-frank-team-480/800.webp` | Portrait_Anzeige-04, 4 : 5 | Team, Karte Dr. Frank |
 | `dr-frank-kanzlei-960/1600.webp` | Portrait_Anzeige-08, 3 : 2 (Desktop per CSS 2 : 1) | Karriere, über dem Text |
 

@@ -183,7 +183,8 @@ body { padding-top: var(--header-full); }
 /* ---------- Hero ---------- */
 .hero {
   --hero-top: 1rem; --bar-space: 2rem;  /* nur mobil genutzt: Abstand oben / Platz für die Aktionsleiste unten */
-  padding-block: clamp(2rem, 0.25rem + 4vw, 4.5rem) calc(var(--section) * .55);
+  --hero-pt: clamp(2rem, 0.25rem + 4vw, 4.5rem);
+  padding-block: var(--hero-pt) calc(var(--section) * .55);
 }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto; column-gap: clamp(2.5rem, 6vw, 6rem); row-gap: 0; }
 /* Desktop: Headline und Text links (gemeinsam vertikal mittig), Bild rechts über beide Zeilen */
@@ -207,6 +208,15 @@ body { padding-top: var(--header-full); }
 .hero__figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: var(--radius-l); background: var(--slate-soft); }
 .hero__figure figcaption { margin-top: 1rem; font-size: .9375rem; color: var(--ink-soft); }
 .hero__figure figcaption strong { display: block; color: var(--ink); font-weight: 500; font-size: 1rem; }
+/* Desktop: Bild und Bildunterschrift passen zusammen in den ersten Bildschirm.
+   Ist der Bildschirm niedrig, wird das Bild flacher (unten beschnitten), aber nie niedriger als 20rem. */
+@media (min-width: 961px) {
+  .hero__figure { align-self: start; }  /* oben bündig, damit die Unterschrift sicher im Bild bleibt */
+  .hero__figure img {
+    max-height: max(20rem, calc(100vh - var(--header-full) - var(--hero-pt) - 6rem));
+    max-height: max(20rem, calc(100svh - var(--header-full) - var(--hero-pt) - 6rem));
+  }
+}
 
 /* ---------- Sektionen allgemein ---------- */
 .section-head { display: grid; gap: 1.5rem; margin-bottom: clamp(3rem, 6vw, 5.5rem); max-width: 60rem; }
