@@ -8,8 +8,8 @@ Signatur ist die **doppelte Unterstreichung** (in der Buchhaltung: die Endsumme)
 
 | Datei | URL auf Vercel | Inhalt |
 |---|---|---|
-| `index.html` | `/` | Startseite: Headline „Belege, Fristen, Fragen? Wir sorgen für Ruhe.“, Leistungsbereich „Alles, was zählt.“ (Leistungen, Ablauf, Termin/Telefon), Umzug, Karriere (Foto, Button „Offene Stellen ansehen“ auf /karriere), Kontakt. Der Team-Bereich wurde am 03.12.2026 komplett entfernt |
-| `karriere.html` | `/karriere` | Karriereseite (seit 03.12.2026): alle Inhalte der Recruiting-Seite drfrank-steuer.deine-wunschkanzlei.de in der Du-Form – Einstieg mit Eckdaten, Arbeitgeber, 12 Vorteile, Entwicklung, offene Stellen (live), Bewerbung in 4 Schritten, FAQ, Kontakt |
+| `index.html` | `/` | Startseite: Headline „Belege, Fristen, Fragen? Wir sorgen für Ruhe.“, Leistungsbereich „Alles, was zählt.“ (Leistungen, Ablauf, Termin/Telefon), Umzug, Karriere (Text, Liste, Button „Offene Stellen ansehen“ auf /karriere; Foto am 03.12.2026 entfernt), Kontakt. Der Team-Bereich wurde am 03.12.2026 komplett entfernt |
+| `karriere.html` | `/karriere` | Karriereseite (seit 03.12.2026): alle Inhalte der Recruiting-Seite drfrank-steuer.deine-wunschkanzlei.de in der Du-Form – Einstieg mit Eckdaten (ohne Foto), Arbeitgeber, 12 Vorteile, Entwicklung, offene Stellen (live), Bewerbung in 4 Schritten, FAQ, Kontakt |
 | `bewerbung.html` | `/bewerbung` | Eigene Bewerberseite (seit 03.12.2026): Stelle wählen (mit Stellenanzeige, Teilen), Unterlagen hochladen, Kontaktdaten, Datenschutz, absenden; Danke-Ansicht. `?stelle=<ID>` wählt die Stelle vor, `?stelle=initiativ` die Initiativbewerbung |
 | `api/jobs.js` | `/api/jobs` | Vercel Function: holt die offenen Stellen aus heyrecruit (siehe „Karriereseite“) |
 | `api/bewerbung.js` | `/api/bewerbung` | Vercel Function: nimmt Bewerbungen an und gibt sie an heyrecruit (REST-API) oder per E-Mail weiter (siehe „Bewerberseite“) |
@@ -96,7 +96,7 @@ Seit 03.12.2026 nur echte Fotos von Dr. Andreas Frank (Fotoshooting, Originale �
 |---|---|---|
 | `dr-frank-hero-v2-560/800/1200.webp` | Portrait_Anzeige-09, 4 : 5; links um Schulter und Hintergrund erweitert (Higgsfield Outpaint, 03.12.2026), Dr. Frank steht mittig. Das Originalfoto ist unverändert eingesetzt, nur der linke Rand ist generiert | Startseite oben |
 | (gelöscht 03.12.2026) `dr-frank-team-480/800.webp` | Portrait_Anzeige-04, 4 : 5 | war Teamkarte Dr. Frank, mit dem Team-Bereich entfernt |
-| `dr-frank-kanzlei-960/1600.webp` | Portrait_Anzeige-08, 3 : 2 (Desktop per CSS 2 : 1) | Karriere, über dem Text |
+| (gelöscht 03.12.2026) `dr-frank-kanzlei-960/1600.webp` | Portrait_Anzeige-08, 3 : 2 | war über dem Karriere-Text und auf der Karriereseite, auf Wunsch entfernt |
 
 Alle KI-generierten Personenbilder (Higgsfield) wurden am 03.12.2026 gelöscht. Bilder werden 30 Tage gecacht – neue Fotos deshalb immer unter neuem Dateinamen einbinden.
 `assets/img/og-image.jpg` ist das Vorschaubild für Social Media und Messenger (rechts das Foto Portrait_Anzeige-09); die Links tragen einen Versions-Parameter.

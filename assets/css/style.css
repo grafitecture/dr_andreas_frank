@@ -289,11 +289,6 @@ body { padding-top: var(--header-full); }
 .career li { padding: .9rem 0; border-top: 1px solid var(--slate); display: flex; gap: 1rem; }
 .career li:last-child { border-bottom: 1px solid var(--slate); }
 .career li b { color: var(--ruby); font-weight: 500; }
-/* Foto aus der Kanzlei über dem Text: Desktop 2 : 1, mobil 3 : 2 */
-.career__figure { margin: 0 0 clamp(3rem, 6vw, 5rem); }
-.career__figure img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 0%; border-radius: var(--radius-l); background: var(--slate-soft); }
-@media (max-width: 680px) { .career__figure img { aspect-ratio: 3 / 2; border-radius: var(--radius-m); } }
-
 /* ---------- Kontakt ---------- */
 .contact { background: var(--white); }
 .contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
@@ -446,8 +441,6 @@ mark.todo { background: #FFF1B8; color: var(--ink); padding: 0 .2em; border-radi
 .k-facts div { border-top: 2px solid var(--ink); padding-top: 1rem; }
 .k-facts dt { font-size: var(--fs-h4); font-weight: 300; line-height: 1.1; letter-spacing: -0.015em; }
 .k-facts dd { margin: .4rem 0 0; color: var(--ink-soft); }
-.k-figure { margin: 0; }
-.k-figure img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 0%; border-radius: var(--radius-l); background: var(--slate-soft); }
 
 .k-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
 .k-split h2 { font-size: var(--fs-h3); }
@@ -512,8 +505,7 @@ mark.todo { background: #FFF1B8; color: var(--ink); padding: 0 .2em; border-radi
 @media (max-width: 960px) {
   .k-split, .k-contact { grid-template-columns: 1fr; }
   .k-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .k-figure img { aspect-ratio: 3 / 2; }
-}
+  }
 @media (max-width: 680px) {
   .k-facts { grid-template-columns: 1fr; gap: 1.25rem; }
   .k-points, .k-benefits, .job__cols, .job--initiativ { grid-template-columns: 1fr; }
