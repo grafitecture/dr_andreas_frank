@@ -13,7 +13,7 @@
 /* ---------- Tokens ---------- */
 :root {
   /* Palette (Vorgabe) */
-  --ruby: #A31621;        /* Ruby Red – Handlungen, Summenstrich */
+  --ruby: #631937;        /* Bordeaux wie der Pullover von Dr. Frank (03.12.2026, vorher Ruby #A31621) – Handlungen, Flächen, Wortmarke */
   --snow: #FCF7F8;        /* Snow – Grundfläche */
   --slate: #CED3DC;       /* Pale Slate – Linien, ruhige Flächen */
   --air: #4E8098;         /* Air Force Blue – Marke, große Flächen, Zeichen */
@@ -23,7 +23,7 @@
   --ink: #1C2B36;         /* Schrift auf hellen Flächen (13,7 : 1 auf Snow) */
   --ink-soft: #46606F;    /* Sekundärtext (6,3 : 1 auf Snow) */
   --air-deep: #3B6479;    /* Links / kleine blaue Texte (6 : 1 auf Snow) */
-  --ruby-deep: #86111A;   /* Hover für Ruby */
+  --ruby-deep: #4C1029;   /* Hover für Bordeaux */
   --slate-soft: #EEF0F4;  /* sehr helle Fläche */
   --white: #FFFFFF;
   --marker: #FFE600;      /* Textmarker – „Ruhe.“ und zwei weitere Stellen auf hellem Grund */
@@ -279,6 +279,9 @@ body { padding-top: var(--header-full); }
 .member h3 { font-size: var(--fs-h5); font-weight: 500; letter-spacing: -0.01em; margin-bottom: .2rem; }
 .member__role { color: var(--air-deep); font-weight: 500; font-size: .9375rem; margin-bottom: .75rem; }
 .member__text { color: var(--ink-soft); margin: 0; }
+/* Ohne Foto (bis echte Teamfotos da sind): ruhige Fläche, das Zeichen groß in der Mitte */
+.member__photo--leer { aspect-ratio: 4 / 5; border-radius: var(--radius-m); background: var(--slate-soft); display: grid; place-items: center; }
+.member__photo--leer .member__glyph { position: static; width: auto; height: auto; background: none; box-shadow: none; font-size: clamp(5rem, 3rem + 6vw, 9rem); color: var(--air); }
 
 /* ---------- Umzug ---------- */
 .move { background: var(--sky); }
@@ -296,6 +299,10 @@ body { padding-top: var(--header-full); }
 .career li { padding: .9rem 0; border-top: 1px solid var(--slate); display: flex; gap: 1rem; }
 .career li:last-child { border-bottom: 1px solid var(--slate); }
 .career li b { color: var(--ruby); font-weight: 500; }
+/* Foto aus der Kanzlei über dem Text: Desktop 2 : 1, mobil 3 : 2 */
+.career__figure { margin: 0 0 clamp(3rem, 6vw, 5rem); }
+.career__figure img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 0%; border-radius: var(--radius-l); background: var(--slate-soft); }
+@media (max-width: 680px) { .career__figure img { aspect-ratio: 3 / 2; border-radius: var(--radius-m); } }
 
 /* ---------- Kontakt ---------- */
 .contact { background: var(--white); }
@@ -474,6 +481,7 @@ mark.todo { background: #FFF1B8; color: var(--ink); padding: 0 .2em; border-radi
 }
 @media (max-width: 680px) {
   .team { grid-template-columns: 1fr; }
+  .member__photo--leer { aspect-ratio: 3 / 1; }  /* mobil flacher, damit die leeren Kacheln nicht den Bildschirm füllen */
   /* Ablauf mobil senkrecht: Nummer links, Linie läuft nach unten zum nächsten Schritt */
   .steps { grid-template-columns: 1fr; row-gap: 2.25rem; }
   .step { display: grid; grid-template-columns: var(--dot) minmax(0, 1fr); column-gap: 1.25rem; }
