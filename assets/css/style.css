@@ -283,12 +283,16 @@ body { padding-top: var(--header-full); }
 .move__city { font-size: var(--fs-p); font-weight: 300; }
 
 /* ---------- Karriere ---------- */
-.career { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
-.career h2 { margin-bottom: 1.5rem; }
-.career ul { margin: 0 0 2rem; }
-.career li { padding: .9rem 0; border-top: 1px solid var(--slate); display: flex; gap: 1rem; }
-.career li:last-child { border-bottom: 1px solid var(--slate); }
-.career li b { color: var(--ruby); font-weight: 500; }
+/* Startseite: schmaler Karriere-Balken in Dunkelrot (Bordeaux) – Überschrift, ein Satz, Button zur Karriereseite */
+.career-band { padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--ruby); color: var(--snow); }
+.career-band h2 { color: var(--snow); }
+.career-band .lead { color: color-mix(in srgb, var(--snow) 85%, transparent); }
+.career-band .btn--primary { background: var(--snow); color: var(--ruby); }
+.career-band .btn--primary:hover { background: var(--white); color: var(--ruby-deep); }
+.career-band .btn:focus-visible { outline-color: var(--sky); }
+.career { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem clamp(2.5rem, 6vw, 6rem); align-items: end; }
+.career h2 { margin-bottom: 1rem; }
+.career .lead { margin: 0; max-width: 44ch; }
 /* ---------- Kontakt ---------- */
 .contact { background: var(--white); }
 .contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }

@@ -8,7 +8,7 @@ Signatur ist die **doppelte Unterstreichung** (in der Buchhaltung: die Endsumme)
 
 | Datei | URL auf Vercel | Inhalt |
 |---|---|---|
-| `index.html` | `/` | Startseite: Headline „Belege, Fristen, Fragen? Wir sorgen für Ruhe.“, Leistungsbereich „Alles, was zählt.“ (Leistungen, Ablauf, Termin/Telefon), Umzug, Karriere (Text, Liste, Button „Offene Stellen ansehen“ auf /karriere; Foto am 03.12.2026 entfernt), Kontakt. Der Team-Bereich wurde am 03.12.2026 komplett entfernt |
+| `index.html` | `/` | Startseite: Headline „Belege, Fristen, Fragen? Wir sorgen für Ruhe.“, Leistungsbereich „Alles, was zählt.“ (Leistungen, Ablauf, Termin/Telefon), Umzug, Karriere-Balken in Bordeaux („Zahlenmensch mit Herz gesucht.“, ein Satz, Button „Zur Karriereseite“; seit 03.12.2026 ohne Foto, Liste und Mail-Button), Kontakt. Der Team-Bereich wurde am 03.12.2026 komplett entfernt |
 | `karriere.html` | `/karriere` | Karriereseite (seit 03.12.2026): alle Inhalte der Recruiting-Seite drfrank-steuer.deine-wunschkanzlei.de in der Du-Form – Einstieg mit Eckdaten (ohne Foto), Arbeitgeber, 12 Vorteile, Entwicklung, offene Stellen (live), Bewerbung in 4 Schritten, FAQ, Kontakt |
 | `bewerbung.html` | `/bewerbung` | Eigene Bewerberseite (seit 03.12.2026): Stelle wählen (mit Stellenanzeige, Teilen), Unterlagen hochladen, Kontaktdaten, Datenschutz, absenden; Danke-Ansicht. `?stelle=<ID>` wählt die Stelle vor, `?stelle=initiativ` die Initiativbewerbung |
 | `api/jobs.js` | `/api/jobs` | Vercel Function: holt die offenen Stellen aus heyrecruit (siehe „Karriereseite“) |
