@@ -224,7 +224,7 @@ body { padding-top: var(--header-full); }
 .section-head p { margin: 0; }
 
 /* ---------- Leistungen: ein dunkelblauer Bereich mit allem, was zählt ----------
-   Reihenfolge: was wir tun (drei Karten) · Ablauf (vier Schritte) · Zitat von Dr. Frank.
+   Reihenfolge: was wir tun (drei Karten) · Ablauf (vier Schritte) · Termin und Telefon.
    Farben: Dunkelblau als Fläche, Ruby für Haken, Schrittnummern und Call to Action.
    Ruby auf Dunkelblau nur als Fläche oder dicke Linie, nie als Schrift (zu wenig Kontrast). */
 .offer {
@@ -268,12 +268,8 @@ body { padding-top: var(--header-full); }
 .step h4 { font-size: var(--fs-h6); font-weight: 500; letter-spacing: 0; line-height: 1.3; margin-bottom: .6rem; }
 .step p { color: var(--on); margin: 0; }
 
-/* Zitat von Dr. Frank zum Abschluss, daneben Termin und Telefon */
-.offer__total { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem clamp(2.5rem, 6vw, 6rem); align-items: end; margin-top: clamp(4.5rem, 9vw, 7.5rem); }
-.quote { margin: 0; }
-.quote p { font-size: var(--fs-h3); font-weight: 300; line-height: 1.15; letter-spacing: -0.015em; max-width: 24ch; margin-bottom: 1.5rem; color: var(--snow); }
-.quote footer { font-size: 1rem; font-weight: 500; color: var(--on); }
-.offer__total .btn-row { justify-content: flex-end; }
+/* Abschluss des Leistungsbereichs: Termin und Telefon */
+.offer__total { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
 .offer .btn--ghost { color: var(--snow); border-color: var(--snow); }
 .offer .btn--ghost:hover { background: var(--snow); color: var(--navy); }
 
@@ -637,13 +633,10 @@ mark.todo { background: #FFF1B8; color: var(--ink); padding: 0 .2em; border-radi
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; }
   .step:nth-child(2n)::before { display: none; }  /* Linie nur innerhalb einer Zeile */
-  .offer__total { grid-template-columns: 1fr; }
-  .offer__total .btn-row { justify-content: flex-start; }
 }
 @media (max-width: 960px) {
   .move__address { justify-self: start; }
-  .hero__grid, .move__grid, .career, .contact__grid, .offer__head, .offer__sub, .offer__total { grid-template-columns: 1fr; }
-  .offer__total .btn-row { justify-content: flex-start; }
+  .hero__grid, .move__grid, .career, .contact__grid, .offer__head, .offer__sub { grid-template-columns: 1fr; }
   /* Mobil: erst das Bild, dann die Headline – zusammen genau ein Bildschirm hoch.
      Das Bild nimmt sich die Höhe, die neben Kopfzeile, Headline und Aktionsleiste übrig bleibt. */
   .hero { padding-top: var(--hero-top); }
